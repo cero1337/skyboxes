@@ -5,43 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyboxes</title>
 <meta name="description" content="Skyboxes for CS 1.6 and other GoldSrc games. Look around in each one and download it.">
-<meta name="theme-color" content="#0b0b0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141416'/%3E%3Ccircle cx='16' cy='17' r='6' fill='%23ececf0'/%3E%3Cpath d='M5 23h22' stroke='%23ececf0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d4d4d4'/%3E%3Cg fill='none' stroke='%23131313' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='21' cy='11' r='2.6'/%3E%3Cpath d='m6 23 7-9 5 6 2.500-3L26 23z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>Skyboxes</h1>
-  <p class="lede"><span id="total"></span> skies for CS 1.6 and other GoldSrc games. Open one to look around in it.</p>
-  <div class="bar">
-    <nav id="kinds" aria-label="Tags"></nav>
-    <input id="q" type="search" placeholder="Search skies" aria-label="Search skies" maxlength="60" autocomplete="off">
+<aside>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="8" r="2"/><path d="m4 17.500 5.500-7 4 5 2-2.500 4.500 4.500z"/></svg>
+    <div><h1>Skyboxes</h1><p>CS 1.6 and GoldSrc</p></div>
   </div>
-  <ul id="list"></ul>
-  <p id="none" hidden>No sky matches that.</p>
-  <section>
-    <h2>How to use them</h2>
-    <ol>
-      <li>Unzip the download into the <code>skyboxes</code> folder in your xhook folder. For CS 1.6 that is <code>C:\xhook cs16\skyboxes</code>.</li>
-      <li>In game, open the menu and go to Render, Sky.</li>
-      <li>Pick the sky. It shows while you are on a server.</li>
-    </ol>
-  </section>
+  <nav id="kinds" aria-label="Tags"></nav>
+</aside>
+
+<main>
+  <header>
+    <p id="crumb" aria-live="polite"></p>
+    <button id="help" class="btn" type="button">How to install</button>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="5.500"/><path d="m15 15 4.500 4.500"/></svg>
+      <input id="q" type="search" placeholder="Search skies" aria-label="Search skies" maxlength="60" autocomplete="off">
+    </label>
+  </header>
+  <div id="scroll">
+    <ul id="list"></ul>
+    <div id="none" hidden><p>No sky matches that.</p><button id="clear" class="btn" type="button">Clear filters</button></div>
+  </div>
 </main>
 
 <dialog id="viewer" aria-labelledby="v-name">
   <img id="v-still" alt="">
   <canvas id="v-canvas" tabindex="0" role="img" aria-label="Drag or use the arrow keys to look around"></canvas>
-  <button id="v-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m3.5 3.5 9 9m0-9-9 9"/></svg></button>
+  <button id="v-close" class="icon" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11m0-11-11 11"/></svg></button>
   <div class="v-bar">
     <div><h2 id="v-name"></h2><p id="v-info"></p></div>
     <div class="v-act">
-      <a id="v-prev" class="btn" aria-label="Previous sky"><svg viewBox="0 0 16 16"><path d="m10 3-5 5 5 5"/></svg></a>
-      <a id="v-next" class="btn" aria-label="Next sky"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></a>
+      <a id="v-prev" class="btn sq" aria-label="Previous sky"><svg viewBox="0 0 24 24"><path d="m14.500 6-6 6 6 6"/></svg></a>
+      <a id="v-next" class="btn sq" aria-label="Next sky"><svg viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></svg></a>
       <a id="v-get" class="btn main" download></a>
     </div>
   </div>
+</dialog>
+
+<dialog id="how" aria-labelledby="h-name">
+  <div class="pop-h">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500v10M7.500 10.500l4.500 4.500 4.500-4.500M5.500 19h13"/></svg></span>
+    <h2 id="h-name">How to install</h2>
+    <button class="icon" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11m0-11-11 11"/></svg></button>
+  </div>
+  <ol>
+    <li>Unzip the download into the <code>skyboxes</code> folder in your xhook folder. For CS 1.6 that is <code>C:\xhook cs16\skyboxes</code>.</li>
+    <li>In game, open the menu and go to Render, Sky.</li>
+    <li>Pick the sky. It shows while you are on a server.</li>
+  </ol>
 </dialog>
 <script src="app.js"></script>
 </body>

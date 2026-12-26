@@ -1,8 +1,23 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const TAGS = ["Day", "Night", "Sunset", "Clouds", "Space", "Planets", "Aurora", "Mountains", "Sea", "Snow", "City", "Cartoon",
-  "Blue", "Purple", "Pink", "Red", "Orange", "Green", "Grey", "Black"];
-const ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 13.3h10"/></svg>';
+const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const GET = svg('<path d="M12 4.500v10M7.500 10.500l4.500 4.500 4.500-4.500M5.500 19h13"/>');
+const ALL = svg('<rect x="4.500" y="4.500" width="6" height="6" rx="1.500"/><rect x="13.500" y="4.500" width="6" height="6" rx="1.500"/><rect x="4.500" y="13.500" width="6" height="6" rx="1.500"/><rect x="13.500" y="13.500" width="6" height="6" rx="1.500"/>');
+const SCENES = {
+  Day: '<circle cx="12" cy="12" r="3.700"/><path d="M12 3.500v2M12 18.500v2M3.500 12h2M18.500 12h2M6 6l1.400 1.400M16.600 16.600 18 18M18 6l-1.400 1.400M7.400 16.600 6 18"/>',
+  Night: '<path d="M19.500 14A8 8 0 0 1 10 4.500a8 8 0 1 0 9.500 9.500z"/>',
+  Sunset: '<path d="M7.500 15.500a4.500 4.500 0 0 1 9 0M3.500 15.500h17M8 19h8M12 5.500v2M4.800 8.800l1.400 1.400M19.200 8.800l-1.400 1.400"/>',
+  Clouds: '<path d="M7.500 18a4 4 0 0 1-.4-8A5.200 5.200 0 0 1 17 11.200a3.400 3.400 0 0 1-.3 6.800z"/>',
+  Space: '<path d="M10.500 5.500 12 10l4.500 1.500L12 13l-1.500 4.500L9 13l-4.500-1.500L9 10zM18 4v4M16 6h4M18 16.500v3M16.500 18h3"/>',
+  Planets: '<circle cx="12" cy="12" r="4.700"/><path d="M16.300 8.500c2.700-.7 4.500-.6 4.800.2.500 1.300-3.200 3.900-8.200 5.800s-9.500 2.500-10 1.200c-.3-.8 1-2.100 3.400-3.500"/>',
+  Aurora: '<path d="M5 19V9c0-3 3.500-3 3.500 0v6c0 3 3.500 3 3.500 0V8c0-3 3.500-3 3.500 0v7c0 3 3.500 3 3.500 0V5"/>',
+  Mountains: '<path d="m3.500 18 6-10 4 6.500 2-3L20.500 18z"/>',
+  Sea: '<path d="M3.500 9c1.700-1.500 3.200-1.500 4.900 0s3.200 1.500 4.800 0 3.200-1.500 4.900 0 1.600 1 2.400.7M3.500 15c1.700-1.500 3.200-1.500 4.900 0s3.200 1.500 4.800 0 3.200-1.500 4.900 0 1.600 1 2.400.7"/>',
+  Snow: '<path d="M12 4v16M5.100 8l13.800 8M18.900 8 5.100 16M9.800 5.500 12 7.500l2.200-2M9.800 18.500l2.200-2 2.200 2"/>',
+  City: '<path d="M4.500 19.500V10h5v9.500M9.500 19.500v-15h6v15M15.500 11.500h4v8M3.500 19.500h17M12.500 8v.01M12.500 11.500v.01M12.500 15v.01"/>',
+  Cartoon: '<path d="M12 4a8 8 0 1 0 0 16c1.300 0 1.900-.9 1.700-1.900-.3-1.500.5-2.400 1.900-2.400H17a3 3 0 0 0 3-3C20 7.700 16.400 4 12 4zM8 12v.01M10 8.200v.01M14.500 8.200v.01"/>',
+};
+const COLOURS = { Blue: "#5b93e6", Purple: "#9068dc", Pink: "#e47fb8", Red: "#d9534f", Orange: "#ec9447", Green: "#62b26b", Grey: "#9a9a9a", Black: "#050505" };
 
 // On GitHub Pages (<user>.github.io/<repo>/) the zips are the files of the repo's "skies" release;
 // anywhere else (a local preview) they are read from zip/.
@@ -13,6 +28,7 @@ const pic = (kind, s) => `${kind}/${s.id}.webp?v=${s.v}`;
 const mb = (s) => `${Math.max(0.1, s.bytes / 1048576).toFixed(1)} MB`;
 
 let skies = [], shown = [];
+const tags = [];        // the sidebar buttons
 const on = new Set();   // the tags picked: a sky must have all of them
 
 function list() {
@@ -20,20 +36,23 @@ function list() {
   shown = skies.filter((s) => [...on].every((t) => s.tags.includes(t)) && words.every((w) => `${s.name} ${s.id} ${s.tags.join(" ")}`.toLowerCase().includes(w)));
   $("list").replaceChildren(...shown.map((s) => s.el ??= card(s)));
   $("none").hidden = shown.length > 0;
-  for (const b of $("kinds").children) {
+  for (const b of tags) {
     const t = b.dataset.tag;
     b.setAttribute("aria-pressed", t ? on.has(t) : !on.size);
     b.disabled = !!t && !on.has(t) && !shown.some((s) => s.tags.includes(t));   // would leave nothing
   }
+  $("crumb").innerHTML = on.size ? `<span>Skies</span>${[...on].join(", ")}` : "Skies";
 }
+// A new filter starts from the top of the list.
+function filter() { list(); $("scroll").scrollTop = 0; }
 
 function card(s) {
   const li = document.createElement("li");
   li.innerHTML = `<a href="#${s.id}"><img src="${pic("thumb", s)}" alt="" width="640" height="400" loading="lazy"><b></b></a>
     <p>${s.tags.join(", ")}</p>
-    <a class="get" href="${zip(s)}" download>${ICON}${mb(s)}</a>`;
+    <a class="icon" href="${zip(s)}" title="Download, ${mb(s)}" download>${GET}</a>`;
   li.querySelector("b").textContent = s.name;
-  li.querySelector(".get").setAttribute("aria-label", `Download ${s.name}, ${mb(s)}`);
+  li.querySelector(".icon").setAttribute("aria-label", `Download ${s.name}, ${mb(s)}`);
   return li;
 }
 
@@ -148,16 +167,30 @@ dlg.addEventListener("close", () => { if (location.hash) history.replaceState(nu
 // Stepping through skies shouldn't fill the back button's history.
 for (const id of ["v-prev", "v-next"]) $(id).onclick = (e) => { e.preventDefault(); location.replace(e.currentTarget.href); };
 
-for (const t of ["", ...TAGS]) {
+function tag(t, mark) {
   const b = document.createElement("button");
-  b.type = "button"; b.textContent = t || "All"; b.dataset.tag = t;
-  b.onclick = () => { if (!t) on.clear(); else if (!on.delete(t)) on.add(t); list(); };
-  $("kinds").append(b);
+  b.type = "button"; b.dataset.tag = t; b.innerHTML = mark + (t || "All skies");
+  b.onclick = () => { if (!t) on.clear(); else if (!on.delete(t)) on.add(t); filter(); };
+  tags.push(b); $("kinds").append(b);
 }
-$("q").oninput = list;
+function group(name) { const h = document.createElement("h2"); h.textContent = name; $("kinds").append(h); }
+tag("", ALL);
+group("Scene");
+for (const [t, d] of Object.entries(SCENES)) tag(t, svg(d));
+group("Colour");
+for (const [t, c] of Object.entries(COLOURS)) tag(t, `<i style="background:${c}"></i>`);
+
+$("q").oninput = filter;
+$("clear").onclick = () => { on.clear(); $("q").value = ""; filter(); };
+const how = $("how");
+$("help").onclick = () => how.showModal();
+how.querySelector("button").onclick = () => how.close();
+how.onclick = (e) => {   // a click beside the popup closes it
+  const r = how.getBoundingClientRect();
+  if (e.target === how && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) how.close();
+};
 fetch("skies.json").then((r) => r.json()).then((rows) => {
   skies = rows;
-  $("total").textContent = rows.length;
   list(); route();
   addEventListener("hashchange", route);
 });
