@@ -189,7 +189,7 @@ how.onclick = (e) => {   // a click beside the popup closes it
   const r = how.getBoundingClientRect();
   if (e.target === how && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) how.close();
 };
-fetch("skies.json").then((r) => r.json()).then((rows) => {
+fetch("skies.json", { cache: "no-cache" }).then((r) => r.json()).then((rows) => {
   skies = rows;
   list(); route();
   addEventListener("hashchange", route);
