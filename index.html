@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyboxes</title>
+<meta name="description" content="Skyboxes for CS 1.6 and other GoldSrc games. Look around in each one and download it.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141416'/%3E%3Ccircle cx='16' cy='17' r='6' fill='%23ececf0'/%3E%3Cpath d='M5 23h22' stroke='%23ececf0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Skyboxes</h1>
+  <p class="lede"><span id="total"></span> skies for CS 1.6 and other GoldSrc games. Open one to look around in it.</p>
+  <div class="bar">
+    <nav id="kinds" aria-label="Tags"></nav>
+    <input id="q" type="search" placeholder="Search skies" aria-label="Search skies" maxlength="60" autocomplete="off">
+  </div>
+  <ul id="list"></ul>
+  <p id="none" hidden>No sky matches that.</p>
+  <section>
+    <h2>How to use them</h2>
+    <ol>
+      <li>Unzip the download into the <code>skyboxes</code> folder in your xhook folder. For CS 1.6 that is <code>C:\xhook cs16\skyboxes</code>.</li>
+      <li>In game, open the menu and go to Render, Sky.</li>
+      <li>Pick the sky. It shows while you are on a server.</li>
+    </ol>
+  </section>
+</main>
+
+<dialog id="viewer" aria-labelledby="v-name">
+  <img id="v-still" alt="">
+  <canvas id="v-canvas" tabindex="0" role="img" aria-label="Drag or use the arrow keys to look around"></canvas>
+  <button id="v-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m3.5 3.5 9 9m0-9-9 9"/></svg></button>
+  <div class="v-bar">
+    <div><h2 id="v-name"></h2><p id="v-info"></p></div>
+    <div class="v-act">
+      <a id="v-prev" class="btn" aria-label="Previous sky"><svg viewBox="0 0 16 16"><path d="m10 3-5 5 5 5"/></svg></a>
+      <a id="v-next" class="btn" aria-label="Next sky"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></a>
+      <a id="v-get" class="btn main" download></a>
+    </div>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
